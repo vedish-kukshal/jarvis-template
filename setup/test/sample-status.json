@@ -1,0 +1,74 @@
+{
+  "manifest": {
+    "name": "Sample app",
+    "line": "A made-up app whose manifest uses every optional field, for testing the page.",
+    "art": {},
+    "demo": { "line": "Sample data only.", "start": "/" },
+    "real": { "line": "Going real clears the demo data." },
+    "groups": { "writer": "Pick one to write your drafts" },
+    "cards": [
+      {
+        "id": "crm",
+        "name": "Sample CRM",
+        "for": "Where your contacts live. You sign in on its own page, so there is no key to paste.",
+        "cost": "Free",
+        "optional": false,
+        "env": [],
+        "test": "crm"
+      },
+      {
+        "id": "openai",
+        "name": "OpenAI",
+        "for": "Writes the drafts.",
+        "cost": "Paid, about $0.05 a draft, and you set a monthly cap in your own account",
+        "optional": true,
+        "group": "writer",
+        "env": ["OPENAI_API_KEY", "DRAFT_MODEL"],
+        "get_url": "https://example.com/keys",
+        "steps": ["Open the keys page", "Make a key", "Copy it"],
+        "test": "openai"
+      },
+      {
+        "id": "anthropic",
+        "name": "Anthropic",
+        "for": "Writes the drafts.",
+        "cost": "Paid, at most about $0.20 a draft",
+        "optional": true,
+        "group": "writer",
+        "env": ["ANTHROPIC_API_KEY"],
+        "get_url": "https://example.com/keys",
+        "test": "anthropic"
+      },
+      {
+        "id": "password",
+        "name": "Owner password",
+        "for": "Locks the screen with a password you choose.",
+        "cost": "Free",
+        "optional": false,
+        "env": ["OWNER_PASSWORD"],
+        "test": "password"
+      }
+    ],
+    "questions": [
+      { "id": "name", "label": "What's your name?", "type": "text" },
+      { "id": "topics", "label": "What do you post about?", "type": "list", "default": ["Heat pumps", "Food plants"] },
+      { "id": "mapping", "label": "Match your fields", "type": "link", "url": "/mapping", "text": "Match the CRM's fields to ours on the next screen." },
+      { "id": "hook", "label": "Paste the webhook secret", "type": "text", "env": "SAMPLE_WEBHOOK_SECRET" }
+    ],
+    "after": "/"
+  },
+  "cards": [
+    { "id": "crm", "state": "saved", "detail": "Sign in, then press Test.", "masked": {}, "link": { "label": "Sign in to Sample CRM", "url": "https://crm.example.com/signin" } },
+    { "id": "openai", "state": "missing", "detail": "", "masked": {} },
+    { "id": "anthropic", "state": "ok", "detail": "Connected as Sample team", "masked": { "ANTHROPIC_API_KEY": "…wxyz" } },
+    { "id": "password", "state": "saved", "detail": "Saved, not tested yet.", "masked": { "OWNER_PASSWORD": "…" } }
+  ],
+  "answers": {},
+  "doctor": [
+    { "state": "ok", "text": "Node is installed." },
+    { "state": "demo", "text": "Drafts: a simple built-in writer stands in until you add a key." },
+    { "state": "missing", "text": "Sample CRM isn't connected yet." }
+  ],
+  "done": false,
+  "mode": null
+}

@@ -1,0 +1,7 @@
+{"object":"MessageList","items":[
+  {"object":"Message","id":"msg_s4","account_id":"acc_wa_owner","chat_id":"chat_self","provider_id":"ps4","sender_id":"owner-provider-id","text":"","attachments":[{"id":"att_voice_1","type":"audio","mimetype":"audio/ogg","voice_note":true,"duration":9,"file_size":3072,"unavailable":false}],"timestamp":"2026-11-23T09:30:00.000Z","is_sender":1},
+  {"object":"Message","id":"msg_s3","account_id":"acc_wa_owner","chat_id":"chat_self","provider_id":"ps3","sender_id":"owner-provider-id","text":"2 wait a week; I want to see the proofs first","attachments":[],"timestamp":"2026-11-23T09:20:00.000Z","is_sender":1},
+  {"object":"Message","id":"msg_s2","account_id":"acc_wa_owner","chat_id":"chat_self","provider_id":"ps2","sender_id":"owner-provider-id","text":"1 yes","attachments":[],"timestamp":"2026-11-23T09:14:00.000Z","is_sender":1},
+  {"object":"Message","id":"msg_sent_1","account_id":"acc_wa_owner","chat_id":"chat_self","provider_id":"ps1","sender_id":"owner-provider-id","text":"Jarvis needs 2 decisions.","attachments":[],"timestamp":"2026-11-23T08:52:00.000Z","is_sender":1},
+  {"object":"Message","id":"msg_old","account_id":"acc_wa_owner","chat_id":"chat_self","provider_id":"ps0","sender_id":"owner-provider-id","text":"an old note to self","attachments":[],"timestamp":"2026-11-20T18:00:00.000Z","is_sender":1}
+],"cursor":null}

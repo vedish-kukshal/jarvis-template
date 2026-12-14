@@ -1,0 +1,55 @@
+/* The figure of the memory loop, in Jarvis's look (white sheet on the aurora, after Sol). The drawing itself is the Hairline kernel's;
+   only its five colours are set here, through the kernel's own --hairline-* hooks. */
+
+.loop-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--s8) clamp(var(--s3), 5vw, var(--s6)) var(--s8);
+  display: grid;
+  gap: var(--s7);
+}
+.loop-page__head { display: grid; gap: var(--s4); justify-items: center; max-width: 860px; margin: 0 auto; text-align: center; }
+.loop-page__head .lead { margin: 0 auto; }
+
+.figure { display: grid; justify-items: center; }
+.figure .sheet { width: min(100%, 680px); padding: var(--s4) var(--s4) var(--s3); display: grid; gap: var(--s3); }
+.figure.halo::before { inset: -14% -6% -10%; }
+.figure [data-hairline] {
+  width: 100%;
+  cursor: crosshair;
+  --hairline-plate: var(--sheet);
+  --hairline-hi: var(--coral);
+  --hairline-edge: var(--fig-edge);
+  --hairline-mid: var(--fig-mid);
+  --hairline-lo: var(--fig-lo);
+  --hairline-stroke: 1;
+}
+.figure figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--rule);
+}
+.figure__read { color: var(--ink-2); min-height: 1.6em; }
+.figure__read strong { color: var(--ink); font-weight: 600; }
+
+/* the loop in three steps: a sun over the horizon, rising, high, setting */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s6); }
+.step { display: grid; gap: var(--s2); align-content: start; padding-top: var(--s4); border-top: 1px solid var(--rule); }
+.step__sun { display: block; width: 72px; height: 36px; margin-bottom: var(--s2); border-bottom: 1px solid var(--ink-2); position: relative; overflow: hidden; }
+.step__sun::before { content: ""; position: absolute; left: 18px; width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 50% 60%, var(--sun), var(--apricot)); }
+.step--read .step__sun::before { top: 20px; left: 8px; }
+.step--work .step__sun::before { top: 0; }
+.step--write .step__sun::before { top: 20px; left: 28px; }
+.step p { color: var(--ink-2); max-width: 34ch; }
+.step .label { font: 400 26px/1.2 var(--serif); letter-spacing: -0.02em; }
+
+@media (max-width: 760px) {
+  .loop-page { padding-top: var(--s6); gap: var(--s6); }
+  .figure .sheet { padding: var(--s3) var(--s3) var(--s3); }
+  .figure figcaption { flex-direction: column; align-items: stretch; }
+  .figure .btn { width: 100%; }
+  .steps { grid-template-columns: 1fr; gap: var(--s5); }
+}

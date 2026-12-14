@@ -1,0 +1,17 @@
+{
+  "productName": "Jarvis",
+  "assistantName": "Jarvis",
+  "ownerName": "",
+  "timezone": "",
+  "familyCallEveryDays": 18,
+  "autoSync": {
+    "commit": true,
+    "push": true,
+    "remoteConfirmedPrivate": false
+  },
+  "relay": {
+    "backend": "telegram",
+    "maxSendsPerHour": 30,
+    "minSecondsBetweenSends": 1.5
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "jarvis-relay",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Decision relay for the Jarvis vault: numbered questions to the owner's chat, replies recorded verbatim. No dependencies.",
+  "type": "module",
+  "bin": {
+    "relay": "relay.mjs"
+  },
+  "scripts": {
+    "test": "node ../../scripts/run-tests.mjs test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

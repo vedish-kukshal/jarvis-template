@@ -1,0 +1,4 @@
+{"ok":true,"result":[
+  {"update_id":500000001,"message":{"message_id":11,"from":{"id":300000003,"is_bot":false,"first_name":"Stranger"},"chat":{"id":300000003,"first_name":"Stranger","type":"private"},"date":1795430000,"text":"/start wrongcode"}},
+  {"update_id":500000002,"message":{"message_id":12,"from":{"id":200000002,"is_bot":false,"first_name":"Test","last_name":"Owner","language_code":"en"},"chat":{"id":200000002,"first_name":"Test","last_name":"Owner","type":"private"},"date":1795430010,"text":"/start testcode123","entities":[{"offset":0,"length":6,"type":"bot_command"}]}}
+]}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" role="img" aria-labelledby="t d">
+<title id="t">04 Use it for real</title><desc id="d">Section four: use it for real. Your vault, backups, and the phone relay.</desc>
+<defs><radialGradient id="a1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a3" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a3" stop-opacity="0"/></radialGradient><radialGradient id="a2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff9a8f" stop-opacity=".5"/><stop offset="1" stop-color="#ff9a8f" stop-opacity="0"/></radialGradient><radialGradient id="a3" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a4ceff" stop-opacity=".55"/><stop offset="1" stop-color="#a4ceff" stop-opacity="0"/></radialGradient><clipPath id="fr"><rect width="1200" height="150" rx="14"/></clipPath></defs>
+<g clip-path="url(#fr)"><rect width="1200" height="150" fill="#fffefb"/><ellipse cx="1010" cy="60" rx="300" ry="120" fill="url(#a1)"/><ellipse cx="1120" cy="110" rx="260" ry="110" fill="url(#a2)"/><ellipse cx="930" cy="150" rx="220" ry="80" fill="url(#a3)"/>
+<circle cx="104" cy="72" r="42" fill="#c4472b"/><text x="104" y="89" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif" font-size="48" fill="#fff">4</text>
+<text x="176" y="90" font-family="'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,'Times New Roman',serif" font-size="56" fill="#2a211b" letter-spacing="-1">Use it for real</text>
+<path d="M56 130H1144" stroke="#2a211b" stroke-opacity=".18" stroke-width="2"/></g>
+<rect x=".5" y=".5" width="1199" height="149" rx="14" fill="none" stroke="#2a211b" stroke-opacity=".12"/></svg>

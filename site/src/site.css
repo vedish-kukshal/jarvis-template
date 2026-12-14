@@ -1,0 +1,393 @@
+/* The site: built on docs/look/look.css (tokens, type, the sheet, the halo) and figure.css. */
+
+.section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: clamp(var(--s9), 18svh, 192px) clamp(var(--s3), 5vw, var(--s6)) 0;
+}
+.section__head { display: grid; gap: var(--s4); max-width: 980px; margin-bottom: var(--s7); }
+/* scale contrast: section titles are display-sized against 17px body text */
+.section .title { font-size: clamp(44px, 7vw, 104px); line-height: 1; letter-spacing: -0.04em; overflow-wrap: break-word; min-width: 0; }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--s3);
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 16px/1 var(--sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .text-link:hover { color: var(--coral-deep); } }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+
+/* ---- the hero, after Interlude and Sol: one sheet in the middle on the aurora, an engraved hand
+   reaching in from each side, and one big calm sentence under it ---- */
+.hero { display: grid; justify-items: center; padding-top: var(--s2); }
+/* the hero is a pinned scene (site.js adds .motion when motion is welcome): the track gives it scroll
+   to play in while it holds still, and the sheet turns from session start into session end */
+.motion .hero-track { height: 280svh; }
+.motion .hero { position: sticky; top: 0; min-height: 100svh; align-content: start; }
+
+/* two states of one line in one place; the scroll crossfades them (site.js) */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; }
+.swap > [data-state="end"] { opacity: 0; }
+.swap--end { justify-items: end; }
+
+/* the night: fixed behind the page, faded in as the hero ends and the 20:01 run begins (site.js) */
+.night { position: fixed; inset: 0; z-index: -1; opacity: 0; pointer-events: none; background: radial-gradient(70% 55% at 50% 85%, var(--night-glow), transparent 70%), var(--night); }
+.night.is-gone { opacity: 0 !important; }
+/* the stage: the sheet between two hands, as Interlude's phone sits between its hands. Each hand is
+   a column beside the sheet, so it stays whole (at most its wrist leaves the screen), and each is raised
+   so its fingertip, measured at 0.54 of the engraving's height, points at the sheet's middle */
+.stage {
+  --hand: clamp(160px, calc(50vw - 256px), 420px);
+  position: relative; width: 100%;
+  display: grid; grid-template-columns: minmax(0, var(--hand)) 444px minmax(0, var(--hand));
+  justify-content: center; align-items: center; column-gap: 32px;
+  padding: 72px 0 0;
+}
+.aurora-wrap { position: absolute; z-index: -1; left: calc(50% - 450px); top: -96px; width: 900px; height: 500px; }
+.aurora { position: absolute; inset: 0; z-index: auto; opacity: 0.92; }
+
+/* the engravings: ink on white paper, multiplied onto the page so the light shows through the paper.
+   A bottom margin in % of the hand's own width lifts it from centred to fingertip-on-centre */
+.hand { width: 100%; height: auto; mix-blend-mode: multiply; user-select: none; -webkit-user-drag: none; }
+.hand--left { grid-column: 1; grid-row: 1; margin-bottom: 4.6%; }
+.hand--right { grid-column: 3; grid-row: 1; margin-bottom: 8.7%; }
+
+/* today's session start: the one object between the hands */
+.sheets { position: relative; grid-column: 2; grid-row: 1; width: 444px; }
+.today { position: relative; padding: var(--s4); display: grid; gap: 12px; }
+
+.today__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); }
+.today__day { font: 400 22px/1.2 var(--serif); letter-spacing: -0.02em; }
+.today__what { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.today__read { font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.today__list { display: grid; border-top: 1px solid var(--rule); }
+.today__list li {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3);
+  padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.35;
+}
+.when { flex: none; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.when--now { color: var(--ink); font-weight: 700; }
+.when--owed, .when--done { display: inline-flex; align-items: center; gap: 8px; }
+.when--owed { color: var(--failed); }
+.when--done { color: var(--done); }
+.when--owed::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+/* done is a tick, not a dot */
+.when--done::before { content: ""; width: 4px; height: 8px; margin: 0 4px 4px 0; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+.today__most { font-size: 14px; line-height: 1.5; color: var(--ink); font-weight: 600; }
+
+.hero__text { display: grid; justify-items: center; gap: var(--s5); max-width: 1000px; padding: 40px clamp(var(--s3), 5vw, var(--s6)) 0; text-align: center; }
+.sentence { font: 400 clamp(32px, 4.1vw, 52px)/1.05 var(--serif); letter-spacing: -0.03em; text-wrap: balance; }
+.sentence__soft { color: var(--ink-3); }
+.actions { justify-content: center; }
+
+/* the white pill nav that floats in once the hero has gone (site.js) */
+.float-nav {
+  position: fixed; z-index: 10; top: 12px; left: 0; right: 0; margin: 0 auto;
+  width: min(720px, calc(100% - 24px));
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: 4px 4px 4px 20px; border-radius: 999px;
+  background: var(--veil); border: 1px solid var(--rule);
+  box-shadow: var(--shadow-float);
+  /* frosted, as an iOS bar is: what scrolls under it blurs out instead of reading through */
+  -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5);
+  visibility: hidden; opacity: 0;
+}
+.float-nav .wordmark { font-size: 22px; }
+.btn--small { min-height: 44px; padding: 0 20px; font-size: 15px; box-shadow: none; }
+
+/* ---- the entrance, once, on the compositor, in Sol's measured timings:
+   every part starts at 0 and fades over 1000 ms while it travels 28 px over 1200 ms, on
+   cubic-bezier(0.22, 1, 0.36, 1). Sol also blurs as it fades; that animates filter, which the family
+   rules leave out, so here only opacity and position move. The hands reach in from the edges instead
+   of rising (the engraving's own gesture); the sheet's rows then come in at Sol's 420 ms, 60 ms apart.
+   It moves `translate`, never `transform`, so GSAP's scroll moment (site.js), which owns `transform`,
+   composes with it. Fill is backwards only: once a part has arrived, the animation lets go. ---- */
+@keyframes in-fade { from { opacity: 0; } }
+@keyframes in-rise { from { translate: 0 28px; } }
+@keyframes in-from-left { from { translate: -28px 0; } }
+@keyframes in-from-right { from { translate: 28px 0; } }
+@keyframes in-row { from { opacity: 0; translate: 0 8px; } }
+@media (prefers-reduced-motion: no-preference) {
+  /* the sentence is there from the first paint and only settles into place: it is what the page says,
+     and fading it would hold back the largest paint */
+  .sentence { animation: in-rise 1200ms var(--ease) backwards; }
+  .aurora, .today, .hero .actions { animation: in-fade 1000ms var(--ease) backwards, in-rise 1200ms var(--ease) backwards; }
+  .hand--left { animation: in-fade 1000ms var(--ease) backwards, in-from-left 1200ms var(--ease) backwards; }
+  .hand--right { animation: in-fade 1000ms var(--ease) backwards, in-from-right 1200ms var(--ease) backwards; }
+  .today [data-hero="row"] { animation: in-row 420ms var(--ease) 600ms backwards; }
+  .today .today__list li:nth-child(2) { animation-delay: 660ms; }
+  .today .today__list li:nth-child(3) { animation-delay: 720ms; }
+  .today .today__list li:nth-child(4) { animation-delay: 780ms; }
+  .today .today__most { animation-delay: 840ms; }
+}
+/* reduced motion: short fades, and nothing travels */
+@media (prefers-reduced-motion: reduce) {
+  .aurora, .hand, .today, .hero .actions { animation: in-fade 400ms ease backwards; }
+}
+
+/* reveals: a block below the fold waits, then comes in the first time it scrolls into view (site.js):
+   Sol's 700 ms on the same curve, 10 px of travel, 60 ms between neighbours */
+@media (prefers-reduced-motion: no-preference) {
+  .is-waiting { opacity: 0; translate: 0 32px; filter: blur(8px); }
+  .is-waiting.is-in { opacity: 1; translate: none; filter: none; transition: opacity 800ms var(--ease), translate 1000ms var(--ease), filter 800ms var(--ease); }
+  /* the display-sized heads rise and fade without the blur, which would cost frames at that size */
+  .section__head.is-waiting { filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-waiting { opacity: 0; }
+  .is-waiting.is-in { opacity: 1; }
+}
+
+/* moving between views: a View Transition where the browser has one (site.js) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-out 240ms var(--ease) both; }
+  ::view-transition-new(root) { animation: vt-in 560ms var(--ease) both; }
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-20px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(28px); } }
+section[tabindex="-1"]:focus { outline: none; }
+
+/* ---- the recorded run: four scenes, each made of the recording's own lines. Without the script, or
+   with reduced motion, they stand one under the other. Otherwise the stage holds still and the scenes
+   take turns as the page scrolls (site.js), so one step is on screen at a time ---- */
+.run-section { position: relative; isolation: isolate; padding-top: 240px; padding-bottom: var(--s9); color: var(--night-ink); }
+/* without the scroll story (reduced motion, or no script) the section is its own night, faded in at its top */
+.run-section::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: linear-gradient(to bottom, var(--paper), var(--night) 200px); }
+.is-night .run-section::before { opacity: 0; }
+.run-section .quiet { color: var(--night-dim); }
+.run-section .section__head { margin-bottom: var(--s6); }
+.run__stage { list-style: none; margin: 0; padding: 0; display: grid; gap: 50vh; }
+.scene { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: var(--s6); }
+.scene__cues { display: grid; gap: var(--s3); align-content: center; }
+.scene__cue { font: 400 clamp(28px, 3vw, 44px)/1.1 var(--serif); letter-spacing: -0.025em; color: var(--night-ink); max-width: 16ch; text-wrap: balance; }
+
+/* the terminal: the shell's lines as printed, without window chrome */
+.term { min-width: 0; padding: var(--s3) 20px 20px; border-radius: 14px; background: var(--term-bg); color: var(--term-ink); box-shadow: var(--shadow-term); }
+.term__title { margin-bottom: var(--s3); padding-bottom: 12px; border-bottom: 1px solid var(--term-rule); font: 500 12px/1 var(--mono); color: var(--term-dim); }
+.term__screen { margin: 0; font: 400 14px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.term__screen samp, .term__screen kbd { font: inherit; }
+.term__session { font-weight: 600; }
+.term__prompt { color: var(--term-dim); user-select: none; }
+.term__out { color: var(--term-out); }
+/* the earlier lines, dimmed, keep the stepped terminal continuous; stacked, scene 1 already shows them */
+.term__history { opacity: 0.45; }
+.run:not(.is-stepped) .term__history { display: none; }
+
+/* the phone: a generic frame, turned a little in space, with the chat drawn as Telegram draws one */
+.phone { justify-self: center; width: 300px; aspect-ratio: 300 / 650; padding: 8px; border-radius: 48px; background: var(--phone-body); box-shadow: var(--shadow-phone); transform: perspective(1600px) rotateY(-12deg) rotateX(4deg); }
+.phone__screen { position: relative; height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; border-radius: 38px; overflow: hidden; background: linear-gradient(165deg, var(--tg-wall-1), var(--tg-wall-2)); font: 400 15px/1.32 var(--system); color: var(--tg-ink); }
+/* a pill-shaped camera cut-out, generic, no maker's marks */
+.phone__screen::before { content: ""; position: absolute; top: 10px; left: calc(50% - 32px); width: 64px; height: 19px; border-radius: 999px; background: var(--phone-body); }
+.phone__status { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px 4px 28px; background: var(--tg-bar); font-size: 14px; font-weight: 600; }
+.phone__status svg { width: 40px; height: 11px; }
+/* Telegram's own bars (iOS): a 44pt header with the back chevron and the previous screen's name, the
+   chat's name and kind in the middle, its picture on the right; the input bar with attach and voice */
+.tg__head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 44px; padding: 0 8px; background: var(--tg-bar); border-bottom: 0.5px solid var(--tg-rule); }
+.tg__back { display: flex; align-items: center; gap: 4px; color: var(--tg-blue); font-size: 16px; }
+.tg__back svg { width: 10px; height: 17px; }
+.tg__avatar { justify-self: end; }
+.tg__who { display: grid; justify-items: center; line-height: 1.2; }
+.tg__who b { font-size: 16px; font-weight: 600; }
+.tg__who span { font-size: 12px; color: var(--tg-time); }
+.tg__avatar { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(var(--tg-avatar-1), var(--tg-avatar-2)); color: var(--tg-key-ink); font-size: 15px; font-weight: 600; }
+.tg__chat { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 8px 8px 12px; overflow: hidden; }
+.tg__day { align-self: center; margin-bottom: 4px; padding: 4px 12px; border-radius: 999px; background: var(--tg-chip); color: var(--tg-key-ink); font-size: 13px; font-weight: 500; }
+.tg__in, .tg__out { max-width: 86%; padding: 8px 12px; }
+.tg__in { align-self: flex-start; border-radius: 16px 16px 16px 4px; background: var(--tg-in); }
+.tg__out { border-radius: 16px 16px 4px 16px; background: var(--tg-out); }
+.tg__text { white-space: pre-wrap; }
+.tg__time { float: right; display: inline-flex; align-items: center; gap: 2px; margin: 8px 0 -4px 12px; font-size: 11px; color: var(--tg-time); }
+.tg__out .tg__time { color: var(--tg-out-time); }
+.tg__ticks { width: 16px; height: 10px; }
+.tg__keys { align-self: flex-start; width: 86%; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; }
+.tg__keys span { padding: 8px 4px; border-radius: 10px; background: var(--tg-chip); color: var(--tg-key-ink); font-size: 14px; font-weight: 600; text-align: center; }
+.tg__replies { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: 4px; }
+.tg__input { display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; align-items: center; gap: 8px; padding: 8px 12px 24px; background: var(--tg-bar); border-top: 0.5px solid var(--tg-rule); color: var(--tg-time); }
+.tg__input svg { width: 24px; height: 24px; }
+.tg__input span { display: block; padding: 8px 16px; border: 0.5px solid var(--tg-rule); border-radius: 999px; background: var(--tg-in); }
+
+/* the note, as the vault holds it */
+.note { min-width: 0; padding: var(--s4); }
+.note__file { margin-bottom: 12px; font: 500 13px/1.3 var(--mono); color: var(--ink-3); }
+.note__text { margin: 0; font: 400 14px/1.65 var(--mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* stepped (site.js adds .is-stepped): the stage stays in view and the scenes take turns */
+/* the last 140vh hold the note while the next morning's paper slides up over it */
+.run.is-stepped { position: relative; height: 520svh; }
+.run.is-stepped .run__stage { position: sticky; top: max(88px, calc(50vh - 340px)); gap: 0; }
+.run.is-stepped .scene { grid-area: 1 / 1; opacity: 0; translate: 0 24px; pointer-events: none; transition: opacity 500ms var(--ease), translate 700ms var(--ease); }
+.run.is-stepped .scene.is-on { opacity: 1; translate: none; pointer-events: auto; }
+.run.is-stepped .scene__cue { grid-area: 1 / 1; }
+.run.is-stepped [data-at] { transition: opacity 400ms var(--ease), translate 500ms var(--ease); }
+.run.is-stepped .is-later { opacity: 0; translate: 0 8px; }
+/* a caption changes in two beats: the outgoing one clears in 150 ms, and the next waits 250 ms before it
+   comes in, so two captions never show at once */
+.run.is-stepped .scene__cue { opacity: 0; transition: opacity 150ms var(--ease), translate 150ms var(--ease); }
+.run.is-stepped .scene.is-on .scene__cue:not(.is-later) { opacity: 1; transition: opacity 450ms var(--ease) 250ms, translate 500ms var(--ease) 250ms; }
+.run__marks { position: absolute; inset: 0 0 140svh; display: grid; grid-auto-rows: 1fr; pointer-events: none; }
+.run-section:has(.is-stepped) { padding-bottom: 0; }
+
+/* the next morning: everything after the run is paper again, and it slides up over the run's last
+   scene, its rounded top crossing the night. Without the scroll story it overlaps the night by 48px */
+.day { position: relative; z-index: 2; margin-top: -48px; background: var(--paper); border-radius: 40px 40px 0 0; box-shadow: var(--shadow-day); }
+.run-section:has(.is-stepped) + .day { margin-top: -100svh; }
+.day > .section:first-child { padding-top: var(--s8); }
+
+/* each part of the day after the first is a sheet laid on the last: it slides up over the scene before it,
+   which holds still under it while it comes (the scrubbed scenes end with a screen's height for this).
+   Without the scroll story it overlaps the section before by 48px, into that section's own space */
+.over { position: relative; z-index: 1; margin-top: -48px; background: var(--paper); border-radius: 40px 40px 0 0; box-shadow: var(--shadow-over); }
+.over > .section:first-child { padding-top: var(--s8); }
+.problem, .over:has(.loop) .how { padding-bottom: var(--s8); }
+.problem:has(.is-scrubbed), .how:has(.is-scrubbed) { padding-bottom: 0; }
+.problem:has(.is-scrubbed) + .over, .over:has(.loop.is-scrubbed) + .over { margin-top: -100svh; }
+
+/* a file from the vault, as the vault holds it: plain text on a white sheet */
+.vfile { min-width: 0; padding: var(--s4); border-radius: var(--radius); background: var(--sheet); box-shadow: var(--shadow-sheet); }
+.vfile__text { margin: 0; font: 400 15px/1.6 var(--mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.vfile figcaption, .vfile__path { display: grid; gap: var(--s1); margin-top: var(--s3); padding-top: 12px; border-top: 1px solid var(--rule); }
+.vfile__says { font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+.vfile__path { font: 500 13px/1.3 var(--mono); color: var(--ink-3); }
+.vfile figcaption .vfile__path { margin: 0; padding: 0; border: 0; }
+
+/* ---- every chat starts from zero: each complaint at display size, then the vault file that answers it
+   slides in under its last line, the words crossing onto the white sheet's empty top. Pinned and scrubbed
+   with the scroll story (site.js adds .is-scrubbed); otherwise the pairs stand one under the other ---- */
+.zero { --voice: clamp(36px, 5vw, 68px); }
+.zero__stage { display: grid; align-content: start; gap: var(--s6); }
+.zero__title { transform-origin: 0 0; }
+.zero__pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s9); }
+.zero__pair { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.zero__voice { grid-column: 1 / span 9; grid-row: 1; position: relative; z-index: 1; font: 400 var(--voice)/1.06 var(--serif); letter-spacing: -0.03em; color: var(--ink); text-wrap: pretty; }
+/* the file slides in under the complaint's last line, which always starts at the left edge and runs past
+   the file's own; its top band is as tall as that line, so the words cross only its empty paper */
+.zero__file { grid-column: 3 / span 6; grid-row: 2; margin-top: calc(-1.06 * var(--voice)); padding: calc(1.06 * var(--voice) + var(--s3)) var(--s5) var(--s4); }
+.zero__file .vfile__text { font-size: 17px; }
+.zero.is-scrubbed { height: 460svh; }
+/* the scenes pin under the nav's band (12px down, 52px tall), not under the screen's top */
+.zero.is-scrubbed .zero__stage { position: sticky; top: 64px; min-height: calc(100svh - 64px); padding-top: var(--s6); }
+.zero.is-scrubbed .zero__pairs { gap: 0; }
+.zero.is-scrubbed .zero__pair { grid-area: 1 / 1; }
+
+/* ---- the loop, as one scene: the pile of notes big on the right, Reads, Works and Writes on the left
+   as its three states. Scrubbed (site.js): a past note slides out and is read back, today's note writes
+   itself and drops onto the pile. Otherwise it stands at its end: all three steps, today's note written ---- */
+.how .section__head { margin-bottom: 0; }
+.loop__stage { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: var(--s6); padding-top: var(--s7); }
+.loop__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
+.loop__label { font: 400 clamp(32px, 3.8vw, 56px)/1 var(--serif); letter-spacing: -0.035em; }
+.loop__step p { max-width: 30ch; margin-top: var(--s2); color: var(--ink-2); }
+.loop__figure { position: relative; display: grid; margin: 0; }
+/* the drawing fills about half of its own canvas: the canvas is drawn larger than the column and cropped
+   to the pile (viewBox 64 62 252 226), so the pile itself is the column's width, and never taller than the
+   screen leaves room for (the figure's pointer reads the whole canvas, which keeps it true) */
+.loop__clip { justify-self: center; width: min(100%, calc((100svh - 208px) * 252 / 226)); aspect-ratio: 252 / 226; overflow: clip; }
+.loop__clip #stage { width: 158.7%; margin: -24.6% 0 0 -25.4%; }
+.loop__note { position: absolute; z-index: 1; width: min(380px, 64%); }
+.loop__note--past { left: -10%; bottom: 4%; display: none; }
+.loop__note--today { right: -4%; top: 0; }
+.loop__line { display: inline-block; }
+.loop.is-scrubbed { height: 440svh; }
+.loop.is-scrubbed .loop__stage { position: sticky; top: 64px; min-height: calc(100svh - 64px); padding-top: var(--s5); }
+.loop.is-scrubbed .loop__note--past { display: block; }
+.loop.is-scrubbed #stage { pointer-events: none; }
+
+/* the walkthrough: the recording itself, framed by a rule. Its poster is the last page, clean:
+   the browser's controls come only once it plays (site.js). */
+/* the product, big: the recording breaks out of the text column (up to 80px each side) and grows from
+   inset to full width as it rises (site.js) */
+.walk__frame { display: grid; gap: var(--s3); margin-inline: calc(-1 * clamp(0px, (100vw - 1180px) / 2, 80px)); transform-origin: 50% 0; }
+.walk__video { display: block; width: 100%; height: auto; border-radius: 24px; background: var(--sheet); box-shadow: var(--shadow-sheet); }
+.walk__video:not([controls]) { cursor: pointer; }
+/* on a phone the walkthrough opens on the setup page's own last screen, captured at 390, in the phone
+   frame; Play swaps in the recording (site.js hides the button as it plays) */
+.walk__phone { display: none; justify-self: center; width: 280px; padding: 8px; border-radius: 46px; background: var(--phone-body); box-shadow: var(--shadow-phone); transform: perspective(1400px) rotateY(-8deg) rotateX(3deg); position: relative; }
+.walk__phone img { display: block; width: 100%; height: auto; border-radius: 37px; }
+.walk__phone::before { content: ""; position: absolute; z-index: 1; top: 18px; left: calc(50% - 30px); width: 60px; height: 17px; border-radius: 999px; background: var(--phone-body); }
+.walk__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.section__head code { font-size: 0.9em; }
+
+/* the two ways in */
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); margin-bottom: var(--s5); }
+.way { display: grid; gap: var(--s3); align-content: start; padding-top: var(--s4); border-top: 1px solid var(--ink); }
+.code { display: grid; gap: var(--s1); }
+.code pre { margin: 0; padding: var(--s3); border-radius: var(--radius-sm); background: var(--code); overflow-x: auto; }
+.code code { font: 400 15px/1.6 var(--mono); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { justify-self: start; margin-left: calc(-1 * var(--s3)); }
+
+/* ---- the ending: the start section holds still once it has all come into view, and a night panel rises
+   over it: one closing line and the action, then the licence and credits small inside it. Without the
+   scroll story the panel overlaps the start section by 48px ---- */
+/* the room it holds still in is content, not padding: a sticky box moves only within its parent's content */
+.motion .end::after { content: ""; display: block; height: 100svh; }
+/* it pins under the nav's band when it fits there (it does on a laptop), else once its end is in view */
+.motion .start { position: sticky; top: min(64px, calc(100svh - var(--start-h, 100svh))); padding-top: var(--s7); padding-bottom: var(--s6); }
+.start { padding-bottom: var(--s8); }
+.close { position: relative; z-index: 3; margin-top: -48px; background: radial-gradient(70% 60% at 50% 100%, var(--night-glow), transparent 70%), var(--night); color: var(--night-ink); border-radius: 40px 40px 0 0; box-shadow: var(--shadow-day); }
+.motion .close { margin-top: -100svh; min-height: 100svh; }
+.close__inner { max-width: 1180px; min-height: inherit; margin: 0 auto; padding: 160px clamp(var(--s3), 5vw, var(--s6)) var(--s6); display: grid; grid-template-rows: auto auto 1fr; justify-items: start; gap: var(--s6); }
+.close__line { max-width: 14ch; font: 400 clamp(44px, 7vw, 104px)/1 var(--serif); letter-spacing: -0.04em; text-wrap: balance; }
+.close__small { align-self: end; display: grid; gap: var(--s2); padding-top: var(--s4); border-top: 1px solid var(--night-rule); color: var(--night-dim); font-size: 15px; }
+/* on the night the focus ring is the night's own ink, so it holds 3:1 against the panel */
+.close :focus-visible { outline-color: var(--night-ink); }
+.close__small a { display: inline-block; line-height: 28px; padding: var(--s2) 0; margin: calc(-1 * var(--s2)) 0; color: var(--night-ink); }
+
+@media (max-width: 760px) {
+  /* on a phone the pair sits whole above the sheet, the hands reaching in towards each other */
+  .stage { --hand: min(168px, calc(50vw - 24px)); grid-template-columns: minmax(0, var(--hand)) minmax(0, var(--hand)); column-gap: 8px; row-gap: 16px; padding: 16px 16px 0; }
+  .aurora-wrap { left: calc(50% - 280px); top: 60px; width: 560px; height: 400px; }
+  .hand--right { grid-column: 2; }
+  .sheets { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: min(312px, 100%); }
+  .today { padding: var(--s3); gap: 12px; }
+  .today__day { font-size: 19px; }
+  .today__what { display: none; }
+  .today__read, .today__most { font-size: 13px; }
+  .today__list li { padding: 8px 0; font-size: 13px; }
+  .when { font-size: 12px; }
+  .hero__text { gap: var(--s4); padding-top: var(--s5); }
+  .section { padding-top: var(--s8); }
+  .run__stage { gap: 40vh; }
+  .zero__pair { grid-template-columns: minmax(0, 1fr); }
+  .zero__voice { grid-column: 1; }
+  .zero .zero__file { grid-column: 1; margin-left: var(--s5); padding: calc(1.06 * var(--voice) + var(--s3)) var(--s3) var(--s3); }
+  .zero__file .vfile__text { font-size: 14px; }
+  .zero.is-scrubbed .zero__stage { padding-top: var(--s5); }
+  .loop__stage { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .loop__steps { gap: var(--s3); }
+  .loop__step p { margin-top: var(--s1); font-size: 15px; }
+  .loop__note { width: 72%; }
+  .loop__note--past { left: 0; }
+  .loop__note--today { right: 0; }
+  .loop.is-scrubbed .loop__stage { padding-top: var(--s3); align-content: start; }
+  .over, .close { border-radius: 28px 28px 0 0; }
+  .close__inner { padding-top: var(--s9); }
+  .scene { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .scene__cue { font-size: 26px; max-width: 18ch; }
+  .day { border-radius: 28px 28px 0 0; }
+  .vfile { padding: var(--s3); }
+  .vfile__text { font-size: 13px; }
+  .walk__video { border-radius: 16px; }
+  .walk__phone { display: block; }
+  .walk__frame:has(#walk-play:not([hidden])) .walk__video { display: none; }
+  .walk__frame:has(#walk-play[hidden]) .walk__phone { display: none; }
+  .walk__bar { justify-content: center; }
+  .phone { width: 264px; padding: 8px; border-radius: 44px; transform: perspective(1400px) rotateY(-8deg) rotateX(3deg); }
+  .phone__screen { border-radius: 35px; font-size: 14px; }
+  .term { padding: 12px 16px 16px; }
+  .term__screen, .note__text { font-size: 13px; }
+  .note { padding: var(--s3); }
+  .run.is-stepped .run__stage { top: 80px; }
+  .run.is-stepped .scene { align-content: start; }
+  .ways { grid-template-columns: 1fr; }
+  .hero__text .btn { flex: 1 1 100%; }
+}

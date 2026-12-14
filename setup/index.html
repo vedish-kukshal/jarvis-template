@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f0ea">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>Set up</title>
+  <meta name="description" content="Set up this app on your own computer: try the demo, or add your own keys.">
+  <base href="/setup/">
+  <link rel="stylesheet" href="setup.css">
+  <script type="module" src="setup.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar__inner">
+      <a class="bar__back" href="#welcome" id="back" hidden><span class="visually-hidden">Back to </span><span class="bar__back-label">Welcome</span></a>
+      <a class="wordmark" href="#welcome" id="wordmark">Set up</a>
+      <p class="bar__title" id="bar-title" aria-hidden="true"></p>
+      <nav class="steps" aria-label="Setup steps" id="steps"></nav>
+    </div>
+  </header>
+  <main class="shell" id="main" tabindex="-1">
+    <section class="screen" id="screen" aria-live="polite">
+      <h1>Set up this app</h1>
+      <p class="lead">This page talks only to the app running on this computer.</p>
+      <noscript><p class="note note--error">This page needs JavaScript turned on. Turn it on for this page, then reload.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

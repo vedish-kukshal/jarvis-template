@@ -1,0 +1,38 @@
+# Secrets and sealed context never go in git.
+.env
+.env.*
+!.env.example
+.private/
+
+# Databases and caches
+*.db
+*.db-journal
+*.sqlite
+node_modules/
+
+# Media caches: voice notes and files pulled in by the messaging relay
+05_Attachments/relay/
+*.ogg
+*.oga
+*.opus
+*.m4a
+
+# Editor and OS noise
+.obsidian/workspace*.json
+.obsidian/cache
+.DS_Store
+Thumbs.db
+
+STATUS.md
+
+# The site's build output (npm run site)
+site/dist/
+
+# The design review sheet: it holds screenshots of other companies' sites, so it stays out of git
+docs/design/vs-refs.png
+
+# Report shots and scroll recordings for the design review, and the design linter's cache
+docs/design/app-390.png
+docs/design/scroll-*.webm
+docs/design/.rec-*/
+.hallmark/

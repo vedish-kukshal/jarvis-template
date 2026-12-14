@@ -1,0 +1,56 @@
+/* The page the setup server shows when setup is finished: what to do next, in the terminal. */
+
+.done {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--s8) clamp(var(--s3), 5vw, var(--s6));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s7);
+}
+.done__head { display: grid; gap: var(--s4); justify-items: center; text-align: center; }
+.done__head .lead { margin: 0 auto; }
+.done > .quiet { margin: 0 auto; text-align: center; }
+
+/* the next steps, on the one floating sheet */
+.done__steps { padding: var(--s2) var(--s5); counter-reset: step; }
+.done__step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s4) 0;
+  counter-increment: step;
+}
+.done__step + .done__step { border-top: 1px solid var(--rule); }
+.done__step::before {
+  content: counter(step);
+  font: 400 32px/1 var(--serif);
+  color: var(--ink-3);
+}
+.done__step p { font-weight: 600; margin-bottom: var(--s2); }
+.done__step + .done__step { border-top-color: var(--rule); }
+.done__step pre {
+  padding: var(--s3);
+  border-radius: var(--radius-sm);
+  background: var(--code);
+}
+/* A long command wraps rather than pushing the page wider; copying it still gives one line. */
+.done__step code { font-size: 15px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .done { padding-top: var(--s6); gap: var(--s6); }
+  .done__steps { padding: var(--s1) var(--s3); }
+  .done__step { grid-template-columns: 28px minmax(0, 1fr); gap: var(--s2); }
+  .done__step::before { font-size: 26px; }
+}
+
+/* A phone: the done page is an app screen, so it reads in the system's own type ("Mobile is
+   Apple-clean"); the large title and the step numbers keep the serif, and the rules
+   between steps become hairlines on a high-density screen. */
+@media (max-width: 40rem) {
+  :root { --sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif; }
+  body { font-weight: 400; }
+}
+@media (max-width: 40rem) and (min-resolution: 2dppx) {
+  .done__step + .done__step { border-top-width: 0.5px; border-top-color: var(--hair-dense); }
+}

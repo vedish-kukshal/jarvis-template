@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="look/look.css"><link rel="stylesheet" href="site.css">
+<style>
+*{animation:none!important;transition:none!important}
+html,body{margin:0;background:transparent;width:1200px;height:640px;overflow:hidden}
+.b{position:relative;width:1200px;height:640px;border-radius:16px;overflow:hidden;background:var(--paper);isolation:isolate}
+.b .stage{position:absolute;left:0;top:44px;width:1500px;padding:0;--hand:340px;grid-template-columns:340px 444px 340px;column-gap:28px;zoom:.8}
+.b .aurora{-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent 100%);mask-image:radial-gradient(closest-side,#000 78%,transparent 100%)}
+.b .aurora-wrap{left:calc(50% - 600px);top:-150px;width:1200px;height:620px}
+.b .hand--left{margin-bottom:4.6%} 
+.brand{position:absolute;left:44px;top:34px;font:400 26px/1 var(--serif);letter-spacing:-.02em;color:var(--ink);z-index:2}
+.t{position:absolute;left:0;right:0;top:418px;text-align:center}
+.t h1{margin:0 auto;max-width:1000px;font:400 50px/1.04 var(--serif);letter-spacing:-.03em;color:var(--ink)}
+.t p{margin:14px 0 0;font:400 18px/1.4 var(--sans);color:var(--ink-2)}
+</style></head><body><div class="b">
+<span class="brand">Jarvis</span>
+<div class="stage">
+<div class="aurora-wrap"><div class="aurora"></div></div>
+<img class="hand hand--left" src="media/hand-left-900.webp" alt="">
+<img class="hand hand--right" src="media/hand-right-900.webp" alt="">
+<div class="sheets"><figure class="sheet today">
+<figcaption class="today__head"><span class="today__day">Friday 27 November</span><span class="today__what">Session start, on the demo vault</span></figcaption>
+<p class="today__read">Read Thursday’s note and the open loops. Eight are open.</p>
+<ul class="today__list">
+<li><span>Two outreach emails</span><span class="when when--now">today, before 10:00</span></li>
+<li><span>Pét-nat barcode from Clara</span><span class="when when--owed">owed, by 30 Nov</span></li>
+<li><span>Call Mum</span><span class="when">Sunday</span></li>
+<li><span>Invoice 15, €1,350</span><span class="when when--done">sent Thursday</span></li></ul>
+<p class="today__most">Matters most: the two emails before 10:00.</p></figure></div>
+</div>
+<div class="t"><h1>A chief of staff that remembers<br>what you said yesterday.</h1><p>Runs in Claude Code. Its memory is plain notes on your computer.</p></div>
+</div></body></html>

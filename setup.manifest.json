@@ -1,0 +1,72 @@
+{
+  "name": "Jarvis",
+  "line": "A chief of staff that lives in your notes: it remembers everything, holds you to what you said, and picks up where it left off on any account.",
+  "demo": {
+    "line": "Two weeks of notes from Leonor, a made-up designer who runs a small studio, in a demo vault next to this folder. Open it in Claude Code and ask what's open.",
+    "start": "/"
+  },
+  "real": {
+    "line": "Your vault is this folder. Keys for the phone relay are optional: without one, Claude asks its questions at the laptop."
+  },
+  "groups": {
+    "phone": "Pick one, if you want decisions on your phone"
+  },
+  "cards": [
+    {
+      "id": "telegram",
+      "name": "Telegram bot",
+      "group": "phone",
+      "for": "Your own bot sends you Claude's open questions as a numbered list, and your replies go into your notes word for word.",
+      "cost": "Free",
+      "optional": true,
+      "env": ["TELEGRAM_BOT_TOKEN"],
+      "get_url": "https://t.me/BotFather",
+      "steps": [
+        "Open BotFather in Telegram",
+        "Send /newbot, then pick a name and a username",
+        "Copy the token it sends back"
+      ],
+      "test": "telegram"
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp, through Unipile",
+      "group": "phone",
+      "for": "The same questions on WhatsApp, in the chat with yourself. It links your own number as a linked device.",
+      "cost": "Paid: a Unipile account, priced on their site",
+      "optional": true,
+      "env": ["UNIPILE_DSN", "UNIPILE_API_KEY"],
+      "get_url": "https://dashboard.unipile.com",
+      "steps": [
+        "Sign in to the Unipile dashboard",
+        "Copy your DSN, the address shown at the top",
+        "Create an access token and copy it"
+      ],
+      "test": "whatsapp"
+    }
+  ],
+  "questions": [
+    {
+      "id": "assistantName",
+      "label": "What should your assistant be called?",
+      "type": "text",
+      "placeholder": "Jarvis",
+      "hint": "It's the name in CLAUDE.md, the commands and the phone messages."
+    },
+    {
+      "id": "timezone",
+      "label": "Which time zone are you in?",
+      "type": "text",
+      "placeholder": "Europe/Lisbon",
+      "hint": "Daily notes and reply times use it. This computer's own zone is filled in."
+    },
+    {
+      "id": "familyCallEveryDays",
+      "label": "How many days between reminders to call family?",
+      "type": "number",
+      "placeholder": "14",
+      "hint": "Claude counts the days since a note tagged #family-call. Most people pick 14 to 21."
+    }
+  ],
+  "after": "/"
+}

@@ -1,0 +1,61 @@
+{
+  "about": "Recorded by site/capture.mjs on a fresh demo vault: the session-start hook and the phone relay on its practice backend. Every line is what the commands printed or wrote.",
+  "recorded": "2026-12-09",
+  "steps": [
+    {
+      "kind": "session",
+      "label": "A session starts",
+      "lines": [
+        "Jarvis · 2026-12-09 · today's note: not yet (latest 2026-11-26) · open loops: 8"
+      ]
+    },
+    {
+      "kind": "command",
+      "cmd": "node modules/messaging/relay.mjs ask \"Send the change order for the extra labels? [Yes|No]\" \"Book the print run for 2 Dec, or wait a week?\" --backend mock",
+      "lines": [
+        "Sent 2 questions on mock. Log: Decisions/Relay/2026-12-09-ugxj.md"
+      ],
+      "ms": 210
+    },
+    {
+      "kind": "phone",
+      "label": "The message to your phone",
+      "lines": [
+        "Jarvis needs 2 decisions.",
+        "",
+        "1. Send the change order for the extra labels? [Yes / No]",
+        "2. Book the print run for 2 Dec, or wait a week?",
+        "",
+        "Reply with the number first, one answer per line. Example: \"1 yes\""
+      ]
+    },
+    {
+      "kind": "reply",
+      "label": "The replies",
+      "lines": [
+        "1 yes",
+        "2 wait, the paper sample isn't in"
+      ]
+    },
+    {
+      "kind": "command",
+      "cmd": "node modules/messaging/relay.mjs collect --backend mock",
+      "lines": [
+        "20:01  item 1: \"1 yes\" (text)",
+        "20:01  item 2: \"2 wait, the paper sample isn't in\" (text)",
+        "Every item has an answer."
+      ],
+      "ms": 176
+    },
+    {
+      "kind": "note",
+      "label": "Daily Notes/2026-12-09.md",
+      "lines": [
+        "## Relay",
+        "- 20:01 · sent 2 questions on mock: [[2026-12-09-ugxj]]",
+        "- 20:01 · [[2026-12-09-ugxj]] item 1 (\"Send the change order for the extra labels?\") · owner: \"1 yes\" (text, mock)",
+        "- 20:01 · [[2026-12-09-ugxj]] item 2 (\"Book the print run for 2 Dec, or wait a week?\") · owner: \"2 wait, the paper sample isn't in\" (text, mock)"
+      ]
+    }
+  ]
+}

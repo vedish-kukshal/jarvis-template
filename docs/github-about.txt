@@ -1,0 +1,1 @@
+A Claude Code template for a chief of staff that keeps your notes, holds you to what you promised, and picks up where it left off on any account.

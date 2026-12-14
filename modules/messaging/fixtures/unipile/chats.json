@@ -1,0 +1,4 @@
+{"object":"ChatList","items":[
+  {"object":"Chat","id":"chat_friend","account_id":"acc_wa_owner","account_type":"WHATSAPP","provider_id":"friend-provider-id","name":"A friend","type":0,"timestamp":"2026-11-23T08:44:00.000Z","unread_count":1},
+  {"object":"Chat","id":"chat_self","account_id":"acc_wa_owner","account_type":"WHATSAPP","provider_id":"owner-provider-id","name":"You","type":0,"timestamp":"2026-11-23T08:43:00.000Z","unread_count":0}
+],"cursor":null}

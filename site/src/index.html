@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Jarvis: a chief of staff that remembers what you said</title>
+<meta name="description" content="Jarvis turns Claude Code into a chief of staff whose memory is a folder of plain notes you own. Every session reads them first and writes today's down. Free and open source.">
+<meta name="theme-color" content="#fffefb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 22a11 11 0 0 1 22 0z' fill='%23c4472b'/%3E%3Cpath d='M2 24h28' stroke='%232a211b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="look/fonts/source-serif-4-display-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="look/look.css">
+<link rel="stylesheet" href="look/figure.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="top" id="top">
+  <a class="wordmark" href="./">Jarvis</a>
+  <a class="pill" href="%REPO%">GitHub</a>
+</header>
+
+<div class="float-nav" data-float-nav>
+  <a class="wordmark" href="#top">Jarvis</a>
+  <a class="btn btn--small" href="#start">Try the demo</a>
+</div>
+
+<div class="night" aria-hidden="true"></div>
+
+<main>
+  <div class="hero-track">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="stage">
+      <div class="aurora-wrap" data-scroll="aurora"><div class="aurora" data-hero="aurora"></div></div>
+      <img class="hand hand--left" data-hero="hand-left" src="media/hand-left-900.webp" srcset="media/hand-left-480.webp 480w, media/hand-left-900.webp 900w" sizes="(max-width: 760px) 168px, 420px" width="900" height="512" alt="">
+      <img class="hand hand--right" data-hero="hand-right" src="media/hand-right-900.webp" srcset="media/hand-right-480.webp 480w, media/hand-right-900.webp 900w" sizes="(max-width: 760px) 168px, 420px" width="900" height="674" alt="">
+      <div class="sheets" data-scroll="sheets">
+        <figure class="sheet today" data-hero="sheet">
+          <figcaption class="today__head">
+            <span class="today__day">Friday 27 November</span>
+            <span class="today__what swap"><span data-state="start">Session start, on the demo vault</span><span data-state="end" aria-hidden="true">Session end, today’s note written</span></span>
+          </figcaption>
+          <p class="today__read swap" data-hero="row"><span data-state="start">Read Thursday’s note and the open loops. Eight are open.</span><span data-state="end" aria-hidden="true">Wrote today’s note. Six loops are still open.</span></p>
+          <ul class="today__list">
+            <li data-hero="row" data-tick="1"><span>Two outreach emails</span><span class="swap swap--end"><span class="when when--now" data-state="start">today, before 10:00</span><span class="when when--done" data-state="end" aria-hidden="true">sent 09:40</span></span></li>
+            <li data-hero="row" data-tick="2"><span>Pét-nat barcode from Clara</span><span class="swap swap--end"><span class="when when--owed" data-state="start">owed, by 30 Nov</span><span class="when when--done" data-state="end" aria-hidden="true">arrived 15:20</span></span></li>
+            <li data-hero="row"><span>Call Mum</span><span class="when">Sunday</span></li>
+            <li data-hero="row"><span>Invoice 15, €1,350</span><span class="when when--done">sent Thursday</span></li>
+          </ul>
+          <p class="today__most swap" data-hero="row"><span data-state="start">Matters most: the two emails before 10:00.</span><span data-state="end" aria-hidden="true">First on Monday: the pét-nat file for Tomás.</span></p>
+        </figure>
+      </div>
+    </div>
+    <div class="hero__text">
+      <h1 class="sentence" id="hero-title"><span class="sentence__soft" data-hero="soft">Jarvis runs in Claude Code and keeps its memory in plain notes.</span> <span class="sentence__ink" data-hero="ink">A chief of staff that remembers what you said yesterday.</span></h1>
+      <div class="actions" data-hero="actions">
+        <a class="btn" href="#start">Try the demo</a>
+        <a class="text-link" href="#how">How it remembers</a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="run-section section" aria-labelledby="run-title">
+    <div class="section__head">
+      <h2 class="title" id="run-title">A real run, recorded on the demo vault</h2>
+      <p class="quiet">Recorded at 20:01 on the relay’s practice backend, so nothing left the computer. The phone shows it as Telegram does.</p>
+    </div>
+%CAPTURE%
+  </section>
+
+  <div class="day">
+  <!-- each complaint, then the vault file that answers it, sliding in over it (site.js pins and scrubs
+       it; without the scroll story the pairs stand one under the other) -->
+  <section class="problem section" aria-labelledby="zero-title">
+    <div class="zero">
+      <div class="zero__stage">
+        <h2 class="title zero__title" id="zero-title">Every chat starts from zero</h2>
+        <ol class="zero__pairs">
+          <li class="zero__pair">
+            <p class="zero__voice">I explain my week again every time I open a new chat.</p>
+            <figure class="vfile zero__file">
+              <pre class="vfile__text">## Done
+- Invoice 15 sent, €1,350.
+- Discovery call booked with the bakery for 1 Dec.
+- Pricing page drafted.</pre>
+              <figcaption><span class="vfile__says">Your week, already written. The next session reads it before it answers.</span> <span class="vfile__path">Daily Notes/2026-11-26.md</span></figcaption>
+            </figure>
+          </li>
+          <li class="zero__pair">
+            <p class="zero__voice">I said I’d send the proposal on Friday. Nothing brought it up again.</p>
+            <figure class="vfile zero__file">
+              <pre class="vfile__text">## Commitments
+- [ ] Two more outreach emails, due 2026-11-27
+- [ ] Call Mum, due 2026-11-29</pre>
+              <figcaption><span class="vfile__says">Each promise keeps its date. When it passes, Jarvis asks once if it’s still on.</span> <span class="vfile__path">Daily Notes/2026-11-26.md</span></figcaption>
+            </figure>
+          </li>
+          <li class="zero__pair">
+            <p class="zero__voice">I switched accounts, and everything it knew about me was gone.</p>
+            <figure class="vfile zero__file">
+              <pre class="vfile__text">CLAUDE.md
+00_Index.md
+TODO.md
+Daily Notes/
+Decisions/
+People/</pre>
+              <figcaption><span class="vfile__says">Plain text on your own computer. A new account starts from here.</span> <span class="vfile__path">demo-vault/</span></figcaption>
+            </figure>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- the loop, as one scene: the pile of notes big, a past note read back, today's written and dropped
+       onto the pile. Reads, Works and Writes are its three states (site.js scrubs it; without the scroll
+       story it stands at its end: today's note written) -->
+  <!-- each part of the day after this is a sheet laid on the last one: it slides up over the pinned scene -->
+  <div class="over">
+  <section class="how section" id="how" tabindex="-1" aria-labelledby="how-title">
+    <div class="section__head">
+      <h2 class="title" id="how-title">It reads before it answers, and writes before it stops</h2>
+    </div>
+    <div class="loop">
+      <div class="loop__stage">
+        <ol class="loop__steps">
+          <li class="loop__step">
+            <h3 class="loop__label">Reads</h3>
+            <p>At the start: CLAUDE.md, the index, the latest note and the open loops.</p>
+          </li>
+          <li class="loop__step">
+            <h3 class="loop__label">Works</h3>
+            <p>As it goes: a note for each decision and each new person, and every promise with its date.</p>
+          </li>
+          <li class="loop__step">
+            <h3 class="loop__label">Writes</h3>
+            <p>At the end: today’s note, with what was done, what’s open and the first thing tomorrow.</p>
+          </li>
+        </ol>
+        <figure class="loop__figure">
+          <div class="loop__clip"><div id="stage"></div></div>
+          <div class="vfile loop__note loop__note--past" aria-hidden="true">
+            <pre class="vfile__text">## Tomorrow
+- Two outreach emails before 10:00.
+- The pét-nat file, the moment the barcode lands.</pre>
+            <p class="vfile__path">Daily Notes/2026-11-26.md, read back</p>
+          </div>
+          <div class="vfile loop__note loop__note--today">
+            <pre class="vfile__text"><span class="loop__line">## Done</span>
+<span class="loop__line">- Two outreach emails, sent 09:40.</span>
+<span class="loop__line">- The pét-nat barcode arrived at 15:20.</span>
+<span class="loop__line">## Tomorrow</span>
+<span class="loop__line">- First thing Monday: the pét-nat file for Tomás.</span></pre>
+            <p class="vfile__path">Daily Notes/2026-11-27.md, written</p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div class="over">
+  <section class="walk section">
+    <div class="section__head">
+      <h2 class="title">Setup is one page, and the demo needs no keys</h2>
+      <p class="lead">Recorded on a fresh clone: <code>npm run setup</code> opens the page, and Try the demo makes a vault of made-up notes.</p>
+    </div>
+    <figure class="walk__frame">
+      <div class="walk__phone"><img src="media/done-phone.webp" width="780" height="1688" loading="lazy" decoding="async" alt="The setup page on a phone, at its last screen: the demo vault is ready, and three steps to try it"></div>
+      <video class="walk__video" id="walk" src="media/walkthrough.mp4" poster="media/walkthrough.webp" width="1280" height="960" controls muted playsinline preload="none" aria-label="The setup page, from the first screen to the demo's next steps"></video>
+      <figcaption class="walk__bar">
+        <button class="btn" id="walk-play" type="button" hidden>Play the walkthrough</button>
+        <p class="quiet">12 seconds, no sound.</p>
+      </figcaption>
+    </figure>
+  </section>
+  </div>
+
+  <div class="end">
+  <section class="start section" id="start" tabindex="-1">
+    <div class="section__head">
+      <h2 class="title">Try it in two minutes</h2>
+      <p class="lead">You need Claude Code, git and Node.js 20 or later.</p>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <h3 class="label">Paste this into Claude Code</h3>
+        <div class="code">
+          <pre><code id="paste">%PASTE%</code></pre>
+          <button class="text-link copy" type="button" data-copy="paste" hidden>Copy</button>
+        </div>
+      </div>
+      <div class="way">
+        <h3 class="label">Or by hand</h3>
+        <p>In Terminal or PowerShell:</p>
+        <div class="code">
+          <pre><code id="hand">%HAND%</code></pre>
+          <button class="text-link copy" type="button" data-copy="hand" hidden>Copy</button>
+        </div>
+        <p>The setup page opens in your browser. Choose Try the demo.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+  </div>
+</main>
+
+<!-- the ending: a night panel rises over the start section, one closing line and the action, then the
+     licence and credits small inside it -->
+<footer class="close">
+  <div class="close__inner">
+    <p class="close__line">Every session ends with a note, and the next one starts by reading it.</p>
+    <a class="btn" href="#start">Try the demo</a>
+    <div class="close__small">
+      <p>Jarvis is open source under the <a href="%REPO%/blob/main/LICENSE">MIT licence</a>. The code is on <a href="%REPO%">GitHub</a>.</p>
+      <p>The hands are public domain, and GSAP keeps its own licence. <a href="%REPO%/blob/main/docs/credits.md">Credits for every image, font and script</a>.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js" defer></script>
+<script src="figure/hairline-kernel.js" defer></script>
+<script src="figure/figure-host.js" defer></script>
+<script src="figure/memory-loop.js" defer></script>
+</body>
+</html>

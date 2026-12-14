@@ -1,0 +1,9 @@
+# Keep line endings stable across Windows, Mac and Linux.
+* text=auto
+*.sh text eol=lf
+*.png binary
+*.gif binary
+*.woff2 binary
+*.mp4 binary
+*.webp binary
+setup/** -text

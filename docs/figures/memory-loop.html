@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Jarvis remembers</title>
+<meta name="description" content="Every session reads the notes before it answers, and ends by writing today's. Point at a day in the pile to see it read back.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../look/look.css">
+<link rel="stylesheet" href="../look/figure.css">
+</head>
+<body>
+<header class="top"><span class="wordmark">Jarvis</span></header>
+<main class="loop-page">
+  <div class="loop-page__head">
+    <h1 class="display">Every session reads the notes first, and ends by writing today's</h1>
+    <p class="lead">So tomorrow starts where today stopped, on any account and with any model. The notes are plain files in a folder you own.</p>
+  </div>
+
+  <figure class="figure halo rise">
+    <div class="sheet arrive">
+      <div id="stage"></div>
+      <figcaption>
+        <p class="figure__read" id="read" aria-live="polite"></p>
+        <button class="btn" id="play" type="button" aria-pressed="false">Play the loop</button>
+      </figcaption>
+    </div>
+  </figure>
+
+  <ol class="steps">
+    <li class="step step--read">
+      <span class="step__sun" aria-hidden="true"></span>
+      <h2 class="label">Reads</h2>
+      <p>At the start: CLAUDE.md, the index, the latest daily note and the open loops. Then it says what's open and what matters today.</p>
+    </li>
+    <li class="step step--work">
+      <span class="step__sun" aria-hidden="true"></span>
+      <h2 class="label">Works</h2>
+      <p>As it goes: a decision gets its own note, a new person gets a note, and a promise goes in today's note with its date.</p>
+    </li>
+    <li class="step step--write">
+      <span class="step__sun" aria-hidden="true"></span>
+      <h2 class="label">Writes</h2>
+      <p>At the end: today's daily note, with what was done, what's still open and the first thing for tomorrow.</p>
+    </li>
+  </ol>
+</main>
+<script src="hairline-kernel.js"></script>
+<script src="figure-host.js"></script>
+<script src="memory-loop.js"></script>
+</body>
+</html>

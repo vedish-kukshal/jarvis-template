@@ -1,0 +1,17 @@
+{
+  "productName": "Jarvis",
+  "assistantName": "Jarvis",
+  "ownerName": "Leonor Vaz",
+  "timezone": "Europe/Lisbon",
+  "familyCallEveryDays": 14,
+  "autoSync": {
+    "commit": true,
+    "push": true,
+    "remoteConfirmedPrivate": false
+  },
+  "relay": {
+    "backend": "telegram",
+    "maxSendsPerHour": 30,
+    "minSecondsBetweenSends": 1.5
+  }
+}

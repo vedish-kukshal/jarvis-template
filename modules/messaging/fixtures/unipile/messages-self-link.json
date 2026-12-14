@@ -1,0 +1,3 @@
+{"object":"MessageList","items":[
+  {"object":"Message","id":"msg_s0","account_id":"acc_wa_owner","chat_id":"chat_self","provider_id":"ps0","sender_id":"owner-provider-id","text":"link-abc123","attachments":[],"timestamp":"2026-11-23T08:43:00.000Z","is_sender":1}
+],"cursor":null}

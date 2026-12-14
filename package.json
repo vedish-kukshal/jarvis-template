@@ -1,0 +1,21 @@
+{
+  "name": "jarvis-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A chief of staff that remembers everything, holds you to what you said, and survives switching accounts.",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup-server.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "check": "node scripts/check.mjs . && node scripts/check.mjs examples/demo-vault --strict",
+    "test": "npm --prefix modules/messaging test && node scripts/run-tests.mjs test && node scripts/run-tests.mjs setup/test && node scripts/test-hooks.mjs",
+    "build": "npm run check && npm test",
+    "site": "node site/build.mjs",
+    "demo": "node scripts/make-demo.mjs",
+    "rename": "node scripts/rename.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
